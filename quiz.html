@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adaptive Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f9fafb; padding-top: 40px; }
+    #quiz-box { background: white; padding: 20px; border-radius: 12px; width: 400px; margin: auto; box-shadow: 0px 4px 8px rgba(0,0,0,0.1); }
+    input { padding: 8px; margin-top: 10px; }
+    button { background: #2563eb; color: white; border: none; padding: 10px 15px; margin-top: 10px; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    a { display: block; margin-top: 20px; color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div id="quiz-box">
+    <h2>🎯 Adaptive Quiz</h2>
+    <p id="question">Click Start to begin!</p>
+    <input type="text" id="answer" placeholder="Type your answer">
+    <br>
+    <button onclick="submitAnswer()">Submit</button>
+    <button onclick="startQuiz()">Start Quiz</button>
+    <p id="result"></p>
+  </div>
+  <a href="index.html">⬅ Back to Home</a>
+
+  <script>
+    const questions = {
+      easy: [
+        {q: "What is 2 + 2?", a: "4"},
+        {q: "What is the capital of India?", a: "delhi"},
+        {q: "Which planet is known as the Red Planet?", a: "mars"}
+      ],
+      medium: [
+        {q: "What is 12 x 8?", a: "96"},
+        {q: "Who wrote 'Hamlet'?", a: "shakespeare"},
+        {q: "What is H2O commonly known as?", a: "water"}
+      ],
+      hard: [
+        {q: "Solve: (15 x 3) - (12 ÷ 4)", a: "43"},
+        {q: "Who proposed the theory of relativity?", a: "einstein"},
+        {q: "What is the capital of Australia?", a: "canberra"}
+      ]
+    };
+
+    let score = 0;
+    let level = "easy";
+    let currentQ;
+
+    function startQuiz() {
+      score = 0;
+      level = "easy";
+      document.getElementById("result").innerText = "";
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      const qList = questions[level];
+      currentQ = qList[Math.floor(Math.random() * qList.length)];
+      document.getElementById("question").innerText = currentQ.q;
+      document.getElementById("answer").value = "";
+    }
+
+    function submitAnswer() {
+      const userAns = document.getElementById("answer").value.toLowerCase().trim();
+      if (!currentQ) return;
+      if (userAns === currentQ.a) {
+        score++;
+        document.getElementById("result").innerText = "✅ Correct!";
+        if (level === "easy") level = "medium";
+        else if (level === "medium") level = "hard";
+      } else {
+        document.getElementById("result").innerText = "❌ Wrong! Correct: " + currentQ.a;
+        if (level === "hard") level = "medium";
+        else if (level === "medium") level = "easy";
+      }
+      setTimeout(nextQuestion, 1000);
+    }
+  </script>
+</body>
+</html>

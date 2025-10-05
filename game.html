@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Game</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f9fafb; padding-top: 40px; }
+    #game-box { background: white; padding: 20px; border-radius: 12px; width: 400px; margin: auto; box-shadow: 0px 4px 8px rgba(0,0,0,0.1); }
+    input { padding: 8px; margin-top: 10px; }
+    button { background: #2563eb; color: white; border: none; padding: 10px 15px; margin-top: 10px; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    a { display: block; margin-top: 20px; color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div id="game-box">
+    <h2>🎮 Number Guessing Game</h2>
+    <p>Guess a number between 1 and 10!</p>
+    <input type="number" id="guess">
+    <br>
+    <button onclick="checkGuess()">Guess</button>
+    <p id="result"></p>
+  </div>
+  <a href="index.html">⬅ Back to Home</a>
+
+  <script>
+    const number = Math.floor(Math.random() * 10) + 1;
+
+    function checkGuess() {
+      const guess = parseInt(document.getElementById("guess").value);
+      if (guess === number) {
+        document.getElementById("result").innerText = "🎉 Correct! You win!";
+      } else {
+        document.getElementById("result").innerText = "❌ Wrong! Try again!";
+      }
+    }
+  </script>
+</body>
+</html>

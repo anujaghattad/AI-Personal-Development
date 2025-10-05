@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Personalized Learning</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f9fafb; padding: 40px; }
+    #ai-box { background: white; padding: 25px; border-radius: 12px; width: 500px; margin: auto; box-shadow: 0px 4px 8px rgba(0,0,0,0.1); }
+    input { padding: 10px; width: 80%; margin-top: 10px; }
+    button { background: #2563eb; color: white; border: none; padding: 10px 20px; margin-top: 10px; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    a { display: block; margin-top: 20px; color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div id="ai-box">
+    <h2>🤖 Personalized Learning AI</h2>
+    <p>Enter a topic or subject you want simplified:</p>
+    <input type="text" id="topicInput" placeholder="e.g., Photosynthesis">
+    <br>
+    <button onclick="simplifyTopic()">Simplify Topic</button>
+    <p id="aiResult" style="margin-top: 20px; font-weight: bold;"></p>
+  </div>
+
+  <a href="index.html">⬅ Back to Home</a>
+
+  <script>
+    // Predefined AI responses for demo purposes
+    const aiResponses = {
+      "photosynthesis": "Photosynthesis is how plants make food using sunlight, water, and air. 🌱",
+      "gravity": "Gravity is the force that pulls objects toward the Earth. 🍎",
+      "fractions": "Fractions show parts of a whole. ½ means one part out of two.",
+      "algebra": "Algebra uses letters to represent numbers so we can solve problems systematically.",
+      "history": "History helps us understand past events and learn from them."
+    };
+
+    // Suggested demo videos for topics
+    const videoSuggestions = {
+      "photosynthesis": "videos.html",
+      "gravity": "videos.html",
+      "fractions": "videos.html",
+      "algebra": "videos.html",
+      "history": "videos.html"
+    };
+
+    function simplifyTopic() {
+      const topic = document.getElementById("topicInput").value.toLowerCase().trim();
+      let response = aiResponses[topic] || "Sorry, I don’t have info on this topic yet, but keep learning! 📚";
+
+      // Add a suggested video link if available
+      if(videoSuggestions[topic]){
+        response += '<br>💡 Suggested Video: <a href="${videoSuggestions[topic]}">Watch Now</a>';
+      }
+
+      document.getElementById("aiResult").innerHTML = response;
+    }
+  </script>
+</body>
+</html>
